@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IM STUDIO | Ivana Matiašová - Permanentný Make-Up & Kozmetická Akadémia Banská Bystrica</title>
+    <meta name="description" content="Exkluzívny salón permanentného make-upu a kozmetická akadémia v Banskej Bystrici. Púdrové obočie, permanent lips, omladzujúce klinké procedúry a kurzy.">
+    <meta name="keywords" content="permanentny makeup Banska Bystrica, pudrove obocie, tetovanie obocia, permanent lips, IM Studio, Ivana Matiasova, kozmeticky salon Banska Bystrica, beauty academy">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #FAFAF8;
+            --bg-accent: #F4EFEA;
+            --text-main: #1A1918;
+            --text-muted: #6E6C68;
+            --accent-gold: #C5A059;
+            --accent-rose: #E2C2B3;
+            --accent-dark: #2B2623;
+            --border-light: rgba(197, 160, 89, 0.18);
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .serif-font {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            padding: 5px 0;
+        }
+
+        .nav-container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+        }
+
+        .brand-logo .logo-main {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            letter-spacing: 0.15em;
+            color: var(--text-main);
+            font-weight: 500;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .brand-logo .logo-sub {
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-main);
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background-color: var(--accent-gold);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background-color: var(--accent-dark);
+            color: var(--bg-primary) !important;
+            padding: 0.75rem 1.6rem;
+            letter-spacing: 0.1em;
+            font-size: 0.75rem !important;
+            border-radius: 0;
+            transition: var(--transition-smooth) !important;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--accent-gold) !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* MOBILE NAV TOGGLE */
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            width: 28px;
+            height: 2px;
+            background-color: var(--text-main);
+            transition: var(--transition-smooth);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 11rem 2rem 6rem;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FAFAF8 100%);
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-grid {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .hero-badge::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 28px;
+            height: 1px;
+            background: var(--accent-gold);
+        }
+
+        .hero-title {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 1.8rem;
+            color: var(--text-main);
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--accent-gold);
+            font-weight: 300;
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 540px;
+            font-weight: 300;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent-dark);
+            color: #FFF;
+            padding: 1.1rem 2.4rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 600;
+            border: 1px solid var(--accent-dark);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: #FFF;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            border: 1px solid var(--text-main);
+            color: var(--text-main);
+            padding: 1.1rem 2.4rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-main);
+            color: #FFF;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+        }
+
+        .hero-image-card {
+            position: relative;
+            z-index: 2;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .hero-image-card img {
+            width: 100%;
+            height: 580px;
+            object-fit: cover;
+            display: block;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-image-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .hero-accent-box {
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            background: var(--bg-accent);
+            padding: 2rem;
+            z-index: 3;
+            max-width: 260px;
+            border-left: 3px solid var(--accent-gold);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .hero-accent-box .rating-num {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            line-height: 1;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .hero-accent-box .rating-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        /* SECTION HEADINGS */
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .section-title span {
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        /* ABOUT SECTION */
+        .about-section {
+            padding: 7rem 2rem;
+            background-color: #FFFFFF;
+        }
+
+        .about-grid {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-image-composition {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 85%;
+            height: 520px;
+            object-fit: cover;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-radius: 2px;
+        }
+
+        .about-img-sub {
+            position: absolute;
+            bottom: -40px;
+            right: 0;
+            width: 55%;
+            height: 320px;
+            object-fit: cover;
+            border: 8px solid #FFFFFF;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-content {
+            padding-right: 2rem;
+        }
+
+        .about-text {
+            color: var(--text-muted);
+            margin-bottom: 1.8rem;
+            font-size: 1rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .highlights-list {
+            list-style: none;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-light);
+            padding-top: 2rem;
+        }
+
+        .highlights-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .highlights-list li svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        /* SERVICES SECTION */
+        .services-section {
+            padding: 7rem 2rem;
+            background-color: var(--bg-secondary);
+        }
+
+        .services-grid {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: #FFFFFF;
+            padding: 3.2rem 2.5rem;
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: var(--transition-smooth);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+            border-color: var(--border-light);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.8rem;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .service-tag {
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* GALLERY SECTION */
+        .gallery-section {
+            padding: 7rem 2rem;
+            background-color: #FFFFFF;
+        }
+
+        .gallery-grid {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            min-height: 320px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 25, 24, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition-smooth);
+            color: #FFFFFF;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .col-4 { grid-column: span 4; }
+        .col-8 { grid-column: span 8; }
+        .col-6 { grid-column: span 6; }
+
+        /* REVIEWS SECTION */
+        .reviews-section {
+            padding: 7rem 2rem;
+            background-color: var(--bg-accent);
+        }
+
+        .reviews-grid {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .review-card {
+            background: #FFFFFF;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .review-stars {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            line-height: 1.5;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--accent-dark);
+            border-top: 1px solid var(--bg-accent);
+            padding-top: 1rem;
+        }
+
+        .review-source {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* LOCATION & CONTACT SECTION */
+        .contact-section {
+            padding: 7rem 2rem;
+            background-color: #FFFFFF;
+        }
+
+        .contact-grid {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info-box {
+            padding-right: 2rem;
+        }
+
+        .info-group {
+            margin-bottom: 2.5rem;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .info-value a {
+            color: var(--text-main);
+            text-decoration: underline;
+            text-underline-offset: 6px;
+            text-decoration-color: var(--accent-gold);
+        }
+
+        .map-wrapper {
+            width: 100%;
+            height: 480px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(20%) contrast(95%);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--accent-dark);
+            color: #FFFFFF;
+            padding: 5rem 2rem 2.5rem;
+        }
+
+        .footer-grid {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand .logo-main {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            letter-spacing: 0.15em;
+            color: #FFFFFF;
+            text-transform: uppercase;
+        }
+
+        .footer-brand .logo-sub {
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            margin-top: 6px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-desc {
+            color: #A09E9B;
+            font-size: 0.9rem;
+            max-width: 400px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.8rem;
+            color: #FFFFFF;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #A09E9B;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #807E7B;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 992px) {
+            .hero-grid, .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-content, .contact-info-box {
+                padding-right: 0;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .col-4, .col-8, .col-6 {
+                grid-column: span 12;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .about-img-sub {
+                position: relative;
+                bottom: 0;
+                width: 100%;
+                margin-top: 1rem;
+                border: none;
+            }
+
+            .about-img-main {
+                width: 100%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-primary, .btn-secondary {
+                text-align: center;
+            }
+
+            .hero-accent-box {
+                position: relative;
+                bottom: 0;
+                left: 0;
+                max-width: 100%;
+                margin-top: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <span class="logo-main">IM Studio</span>
+                <span class="logo-sub">Beauty Art & Academy</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#about">O Salóne</a></li>
+                <li><a href="#services">Služby</a></li>
+                <li><a href="#academy">Akadémia</a></li>
+                <li><a href="#gallery">Galéria</a></li>
+                <li><a href="#reviews">Hodnotenia</a></li>
+                <li><a href="#contact">Kontakt</a></li>
+                <li><a href="tel:0918483028" class="nav-cta">Objednať Sa</a></li>
+            </ul>
+
+            <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <span class="hero-badge">Banská Bystrica &bull; Exkluzívna Starostlivosť</span>
+                <h1 class="hero-title">Zvýraznite svoju <em>prirodzenú krásu</em> s precíznym PMU</h1>
+                <p class="hero-description">
+                    Špičkový permanentný make-up, púdrové obočie, kontúrovanie pier a estetické kozmetické procedúry. Vytvárame prirodzený vzhľad, ktorý vám ušetrí čas a dodá sebavedomie každý deň.
+                </p>
+                <div class="hero-actions">
+                    <a href="tel:0918483028" class="btn-primary">Rezervovať Termín</a>
+                    <a href="#services" class="btn-secondary">Prehľad Služieb</a>
+                </div>
+            </div>
+
+            <div class="hero-image-wrapper">
+                <div class="hero-image-card">
+                    <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=1000&q=80" alt="Permanentný Make-Up Ivana Matiašová">
+                </div>
+                <div class="hero-accent-box">
+                    <div class="rating-num">4.9 ★</div>
+                    <div class="rating-text">Na základe 29+ overených spokojných recenzií Google</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="about-grid">
+            <div class="about-image-composition">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Ivana Matiašová IM Studio" class="about-img-main">
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80" alt="Detail práce PMU" class="about-img-sub">
+            </div>
+
+            <div class="about-content">
+                <span class="section-subtitle">O Mne & Salóne</span>
+                <h2 class="section-title">Ivana Matiašová <span>& IM Studio</span></h2>
+                <p class="about-text">
+                    Vitajte v IM Studio – mieste, kde sa skĺbila vášeň pre krásu, dlhoročná prax a cit pre detail. Špecializujem sa na mikropigmentáciu, permanentný make-up a neinvazívne omladzujúce kúry v Banskej Bystrici.
+                </p>
+                <p class="about-text">
+                    Môj prístup staviam na trpezlivosti, precíznosti a maximálnom ohľade na osobnosť každej klientky. Či už ide o korekciu predchádzajúceho tetovania, jemné púdrové obočie alebo permanentné pery, cieľom je vždy dokonalá symetria a svieži, prirodzený efekt.
+                </p>
+
+                <ul class="highlights-list">
+                    <li>
+                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        Individuálny prístup a bezplatná konzultácia tvaru i odtieňa
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        Najkvalitnejšie certifikované pigmenty a hygiena na prvom mieste
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        Beauty Art Cosmetics Academy – certifikované vzdelávanie
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section" id="services">
+        <div class="section-header">
+            <span class="section-subtitle">Naše Služby</span>
+            <h2 class="section-title">Umenie <span>Permanentnej Krásy</span></h2>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div>
+                    <div class="service-icon">✨</div>
+                    <h3>Púdrové Obočie (Powder Brows)</h3>
+                    <p>Moderná technológia senčenia pre jemný, tieňovaný vzhľad obočia. Vytvára prirodzenú plnosť bez ostrých kontúr s trvácnosťou 1,5 až 3 roky.</p>
+                </div>
+                <span class="service-tag">Mikropigmentácia</span>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <div class="service-icon">👄</div>
+                    <h3>Permanent Lip Make-Up</h3>
+                    <p>Zvýraznenie kontúr, korekcia asymetrie a dodanie jemného, šťavnatého odtieňa vašim perám. Už žiadne celodenné opätovné nanášanie rúžu.</p>
+                </div>
+                <span class="service-tag">Akvarelové & Tint Pery</span>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <div class="service-icon">👁️</div>
+                    <h3>Očné Linky & Medzirasový Priestor</h3>
+                    <p>Optické zahustenie rias a zvýraznenie hĺbky pohľadu. Od jemnej medzirasovej linky až po elegantnú vytieňovanú očnú linku.</p>
+                </div>
+                <span class="service-tag">Pohľad & Elegancia</span>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <div class="service-icon">🌿</div>
+                    <h3>Neinvazívny Fibroblast Lifting</h3>
+                    <p>Pokročilé omladenie pleti, spevnenie očných viečok a vyhladenie jemných vrások bez chirurgického zákroku s dlhodobým efektom.</p>
+                </div>
+                <span class="service-tag">Estetická Kozmetika</span>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <div class="service-icon">🎓</div>
+                    <h3>Cosmetics Academy & Kurzy</h3>
+                    <p>Profesionálne školiace kurzy PMU a estetických technik pre začínajúce aj pokročilé kozmetičky pod vedením Ivany Matiašovej.</p>
+                </div>
+                <span class="service-tag" id="academy">Vzdelávanie</span>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <div class="service-icon">💎</div>
+                    <h3>Korekcia & Oprava PMU</h3>
+                    <p>Odborná korekcia a neutralizácia nevhodných pigmentov alebo nesymetrických tvarov po starších zákrokoch z iných salónov.</p>
+                </div>
+                <span class="service-tag">Špecializovaná Oprava</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+        <div class="section-header">
+            <span class="section-subtitle">Portfólio & Salón</span>
+            <h2 class="section-title">Ukážka <span>Našej Práce</span></h2>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item col-4">
+                <img src="https://images.unsplash.com/photo-1588516903720-8ceb67f9ef84?auto=format&fit=crop&w=700&q=80" alt="Púdrové obočie detail">
+                <div class="gallery-overlay">Púdrové Obočie</div>
+            </div>
+            <div class="gallery-item col-8">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=80" alt="Priestory IM Studio Banská Bystrica">
+                <div class="gallery-overlay">Priestory IM Studio</div>
+            </div>
+            <div class="gallery-item col-8">
+                <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1000&q=80" alt="Aplikácia PMU">
+                <div class="gallery-overlay">Aplikácia PMU</div>
+            </div>
+            <div class="gallery-item col-4">
+                <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=700&q=80" alt="Permanentné pery">
+                <div class="gallery-overlay">Permanent Lips</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+        <div class="section-header">
+            <span class="section-subtitle">Spokojné Klientky</span>
+            <h2 class="section-title">Reálne <span>Hodnotenia</span></h2>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Pani Ivanka je milá, dôsledná, bola som mimoriadne spokojná a veľmi sa teším na ďalšiu návštevu v jej krásnych priestoroch."</p>
+                </div>
+                <div>
+                    <div class="review-author">Jana Šišková / Horváthová</div>
+                    <div class="review-source">Overená Google Recenzia</div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Tento kozmetický salón navštevujem už niekoľko rokov na tetovanie obočia (bodkovanou metódou) a permanentný make-up pier a som nesmierne spokojná. Pani je mimoriadne milá, trpezlivá a skutočná profesionálka."</p>
+                </div>
+                <div>
+                    <div class="review-author">Veronika Siváková</div>
+                    <div class="review-source">Overená Google Recenzia</div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Veľmi šikovná, opravila mi to, čo niekto druhý pokazil. Odchádzala som nadmieru spokojná!"</p>
+                </div>
+                <div>
+                    <div class="review-author">Marianna Dobríková-Bullová</div>
+                    <div class="review-source">Overená Google Recenzia</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="contact-grid">
+            <div class="contact-info-box">
+                <span class="section-subtitle">Kontakt & Lokalita</span>
+                <h2 class="section-title" style="margin-bottom: 2.5rem;">Navštívte <span>Náš Salón</span></h2>
+
+                <div class="info-group">
+                    <div class="info-label">Adresa Salónu</div>
+                    <div class="info-value">
+                        Starohorská 39<br>
+                        974 11 Banská Bystrica
+                    </div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Telefón na Objednávky</div>
+                    <div class="info-value">
+                        <a href="tel:0918483028">0918 483 028</a>
+                    </div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">E-mail</div>
+                    <div class="info-value">
+                        <a href="mailto:studio.ivanamatiasova@gmail.com">studio.ivanamatiasova@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Otváracie Hodiny</div>
+                    <div class="info-value" style="font-size: 1rem; color: var(--text-muted);">
+                        Pondelok – Piatok: Na objednávky podľa dohotodnutého termínu
+                    </div>
+                </div>
+
+                <a href="tel:0918483028" class="btn-primary" style="margin-top: 1rem;">Zavolať a Objednať Sa</a>
+            </div>
+
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2631.782012028633!2d19.1672322!3d48.757361!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47158f017d820489%3A0xe4524794e23e623e!2sStarohorsk%C3%A1%2039%2C%20974%2011%20Bansk%C3%A1%20Bystrica!5e0!3m2!1ssk!2ssk!4v1700000000000!5m2!1ssk!2ssk" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo-main">IM Studio</div>
+                <div class="logo-sub">Ivana Matiašová &bull; Beauty Art Academy</div>
+                <p class="footer-desc">
+                    Exkluzívny permanentný make-up a kozmetická akadémia v Banskej Bystrici. Precíznosť, kvalita a prirodzená krása na prvom mieste.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Rýchle Odkazy</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">O Salóne</a></li>
+                    <li><a href="#services">Služby PMU</a></li>
+                    <li><a href="#academy">Akadémia</a></li>
+                    <li><a href="#gallery">Galéria</a></li>
+                    <li><a href="#reviews">Recenzie</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <ul class="footer-links">
+                    <li>Starohorská 39, Banská Bystrica</li>
+                    <li><a href="tel:0918483028">0918 483 028</a></li>
+                    <li><a href="mailto:studio.ivanamatiasova@gmail.com">studio.ivanamatiasova@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>&copy; <span id="year"></span> Ivana Matiašová - IM STUDIO. Všetky práva vyhradené.</div>
+            <div>Banská Bystrica</div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.background = '#FFFFFF';
+                navLinks.style.padding = '2rem';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+            }
+        }
+    </script>
+</body>
+</html>
